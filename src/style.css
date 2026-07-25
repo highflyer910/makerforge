@@ -104,6 +104,15 @@
 }
 
 /* Base Styles */
+html,
+body {
+  /* Prevent any stray horizontal overflow from widening the layout viewport
+     (which makes mobile browsers zoom out and render everything tiny).
+     `clip` is used instead of `hidden` so it doesn't break the sticky header. */
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background-color: var(--color-cream);
   color: var(--color-dark);

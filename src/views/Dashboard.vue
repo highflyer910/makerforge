@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-8">
     <!-- Welcome Section -->
-    <div class="relative overflow-hidden bg-gradient-to-br from-lavender via-accent-light to-peach dark:from-[#2d2b55] dark:via-[#3d2b45] dark:to-[#3d3545] rounded-3xl p-8 text-dark shadow-cute">
+    <div class="relative overflow-hidden bg-gradient-to-br from-lavender via-accent-light to-peach dark:from-[#2d2b55] dark:via-[#3d2b45] dark:to-[#3d3545] rounded-3xl p-5 sm:p-8 text-dark shadow-cute">
       <div class="absolute top-0 right-0 w-64 h-64 bg-white/20 rounded-full -translate-y-1/2 translate-x-1/3"></div>
       <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/15 rounded-full translate-y-1/2 -translate-x-1/3"></div>
       <div class="relative">

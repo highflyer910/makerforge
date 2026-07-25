@@ -16,7 +16,7 @@
     <!-- Main App (authenticated) -->
     <template v-else>
       <!-- Header -->
-      <header class="bg-white dark:bg-[#1e1e36] border-b border-gray-200 dark:border-gray-700 px-6 py-4 sticky top-0 z-40">
+      <header class="bg-white dark:bg-[#1e1e36] border-b border-gray-200 dark:border-gray-700 px-4 sm:px-6 py-3 sm:py-4 sticky top-0 z-40">
         <div class="flex items-center justify-between max-w-7xl mx-auto">
           <!-- Logo -->
           <button
@@ -100,7 +100,7 @@
       </header>
 
       <!-- Navigation -->
-      <nav class="bg-white dark:bg-[#1e1e36] border-b border-gray-200 dark:border-gray-700 px-6" aria-label="Main navigation">
+      <nav class="bg-white dark:bg-[#1e1e36] border-b border-gray-200 dark:border-gray-700 px-4 sm:px-6" aria-label="Main navigation">
         <div class="flex gap-1 max-w-7xl mx-auto overflow-x-auto py-2">
           <router-link
             v-for="route in navigationRoutes"
@@ -117,7 +117,7 @@
       </nav>
 
       <!-- Main Content -->
-      <main class="p-6 max-w-7xl mx-auto" id="main-content">
+      <main class="p-4 sm:p-6 max-w-7xl mx-auto" id="main-content">
         <div v-if="!store.loaded" class="flex flex-col items-center justify-center py-24">
           <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white dark:bg-[#252540] shadow-cute mb-4 animate-bounce-slow">
             <Sparkles class="h-7 w-7 text-accent" />
