@@ -129,6 +129,7 @@
     </template>
 
     <ToastHost />
+    <InstallPrompt />
   </div>
 </template>
 
@@ -151,6 +152,7 @@ import { useAuthStore } from './stores/auth'
 import { useSettingsStore } from './stores/settings'
 import { useMakerforgeStore } from './stores/makerforge'
 import ToastHost from './components/ToastHost.vue'
+import InstallPrompt from './components/InstallPrompt.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()
