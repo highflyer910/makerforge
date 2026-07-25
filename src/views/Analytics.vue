@@ -1,108 +1,140 @@
 <template>
-  <div class="space-y-6">
-    <h2 class="text-2xl font-bold text-gray-900">Analytics</h2>
+  <div class="space-y-8">
+    <div>
+      <h2 class="text-2xl font-bold text-dark">Analytics</h2>
+      <p class="text-sm text-muted mt-1">Your journey, visualized 📊</p>
+    </div>
     
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bg-white rounded-lg shadow p-5">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-medium text-gray-700">Ideas This Month</h3>
-          <Lightbulb class="h-4 w-4 text-gray-400" />
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-muted">Ideas This Month</h3>
+          <div class="w-10 h-10 rounded-2xl bg-lavender-light flex items-center justify-center">
+            <Lightbulb class="h-5 w-5 text-lavender" />
+          </div>
         </div>
-        <div class="text-2xl font-bold text-gray-900">{{ ideasThisMonth }}</div>
-        <p class="text-xs text-gray-500">
-          +{{ Math.round(Math.random() * 20) }}% from last month
+        <div class="text-3xl font-bold text-dark">{{ ideasThisMonth }}</div>
+        <p class="text-xs text-muted mt-1">
+          Keep the ideas flowing! 💡
         </p>
       </div>
 
-      <div class="bg-white rounded-lg shadow p-5">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-medium text-gray-700">Completion Rate</h3>
-          <CheckSquare class="h-4 w-4 text-gray-400" />
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-muted">Completion Rate</h3>
+          <div class="w-10 h-10 rounded-2xl bg-mint-light flex items-center justify-center">
+            <CheckSquare class="h-5 w-5 text-mint" style="color: #5BBF8E;" />
+          </div>
         </div>
-        <div class="text-2xl font-bold text-gray-900">
-          {{ completionRate }}%
-        </div>
-        <p class="text-xs text-gray-500">
-          {{ store.completedTasks.length }} of {{ store.tasks.length }} tasks completed
+        <div class="text-3xl font-bold text-dark">{{ completionRate }}%</div>
+        <p class="text-xs text-muted mt-1">
+          {{ store.completedTasks.length }} of {{ store.tasks.length }} tasks done ✅
         </p>
       </div>
 
-      <div class="bg-white rounded-lg shadow p-5">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-medium text-gray-700">Revenue Goal Progress</h3>
-          <DollarSign class="h-4 w-4 text-gray-400" />
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-muted">Revenue Goal Progress</h3>
+          <div class="w-10 h-10 rounded-2xl bg-sky-light flex items-center justify-center">
+            <DollarSign class="h-5 w-5 text-sky" style="color: #5BA8C4;" />
+          </div>
         </div>
-        <div class="text-2xl font-bold text-gray-900">
-          {{ revenueProgress }}%
-        </div>
-        <p class="text-xs text-gray-500">
-          ${{ store.totalRevenue }} of ${{ store.totalRevenueGoal }}
+        <div class="text-3xl font-bold text-dark">{{ revenueProgress }}%</div>
+        <p class="text-xs text-muted mt-1">
+          ${{ store.totalRevenue }} of ${{ store.totalRevenueGoal }} 💰
         </p>
       </div>
 
-      <div class="bg-white rounded-lg shadow p-5">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-medium text-gray-700">Indie Projects</h3>
-          <Target class="h-4 w-4 text-gray-400" />
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-semibold text-muted">Indie Projects</h3>
+          <div class="w-10 h-10 rounded-2xl bg-peach-light flex items-center justify-center">
+            <Target class="h-5 w-5 text-peach" style="color: #E8A84C;" />
+          </div>
         </div>
-        <div class="text-2xl font-bold text-gray-900">{{ store.indieProjects.length }}</div>
-        <p class="text-xs text-gray-500">
-          Average progress: {{ averageProgress }}%
+        <div class="text-3xl font-bold text-dark">{{ store.indieProjects.length }}</div>
+        <p class="text-xs text-muted mt-1">
+          Average progress: {{ averageProgress }}% 🚀
         </p>
       </div>
     </div>
 
     <!-- Charts Placeholder -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-white rounded-lg shadow p-5">
-        <h3 class="text-lg font-semibold text-gray-900 mb-3">Ideas Over Time</h3>
-        <p class="text-sm text-gray-500 mb-4">Track your idea generation trends</p>
-        <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+      <div class="card p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-xl bg-lavender-light flex items-center justify-center">
+            <BarChart3 class="h-4 w-4 text-lavender" />
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-dark">Ideas Over Time</h3>
+            <p class="text-sm text-muted">Track your idea generation trends</p>
+          </div>
+        </div>
+        <div class="h-64 flex items-center justify-center bg-cream dark:bg-[#1e1e36] rounded-2xl border border-pink-100/30 dark:border-gray-700">
           <div class="text-center">
-            <BarChart3 class="h-12 w-12 text-gray-400 mx-auto mb-2" />
-            <p class="text-gray-600">Chart visualization would go here</p>
-            <p class="text-sm text-gray-500">Ideas generated: {{ store.ideas.length }}</p>
+            <div class="w-16 h-16 rounded-2xl bg-lavender-light flex items-center justify-center mx-auto mb-3">
+              <BarChart3 class="h-8 w-8 text-lavender" />
+            </div>
+            <p class="text-muted font-medium">Chart visualization coming soon</p>
+            <p class="text-sm text-muted mt-1">Ideas generated: {{ store.ideas.length }}</p>
           </div>
         </div>
       </div>
 
-      <div class="bg-white rounded-lg shadow p-5">
-        <h3 class="text-lg font-semibold text-gray-900 mb-3">Project Status Distribution</h3>
-        <p class="text-sm text-gray-500 mb-4">Overview of your project pipeline</p>
-        <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+      <div class="card p-6">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-xl bg-peach-light flex items-center justify-center">
+            <TrendingUp class="h-4 w-4 text-peach" style="color: #E8A84C;" />
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-dark">Project Status Distribution</h3>
+            <p class="text-sm text-muted">Overview of your project pipeline</p>
+          </div>
+        </div>
+        <div class="h-64 flex items-center justify-center bg-cream dark:bg-[#1e1e36] rounded-2xl border border-pink-100/30 dark:border-gray-700">
           <div class="text-center">
-            <TrendingUp class="h-12 w-12 text-gray-400 mx-auto mb-2" />
-            <p class="text-gray-600">Pie chart would go here</p>
-            <p class="text-sm text-gray-500">Total projects: {{ store.projects.length }}</p>
+            <div class="w-16 h-16 rounded-2xl bg-peach-light flex items-center justify-center mx-auto mb-3">
+              <TrendingUp class="h-8 w-8 text-peach" style="color: #E8A84C;" />
+            </div>
+            <p class="text-muted font-medium">Pie chart coming soon</p>
+            <p class="text-sm text-muted mt-1">Total projects: {{ store.projects.length }}</p>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Project Progress Overview -->
-    <div class="bg-white rounded-lg shadow p-5">
-      <h3 class="text-lg font-semibold text-gray-900 mb-4">Project Progress Overview</h3>
+    <div class="card p-6">
+      <div class="flex items-center gap-2 mb-6">
+        <div class="w-8 h-8 rounded-xl bg-mint-light flex items-center justify-center">
+          <Rocket class="h-4 w-4" style="color: #5BBF8E;" />
+        </div>
+        <h3 class="text-lg font-bold text-dark">Project Progress Overview</h3>
+      </div>
       <div class="space-y-4">
         <div 
           v-for="project in store.indieProjects" 
           :key="project.id"
-          class="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+          class="flex items-center gap-4 p-4 bg-cream dark:bg-[#1e1e36] rounded-2xl"
         >
-          <div class="flex-1">
+          <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between mb-2">
-              <h4 class="font-medium text-gray-800">{{ project.title }}</h4>
-              <span class="text-sm text-gray-600">{{ store.getProjectProgress(project.id) }}%</span>
+              <h4 class="font-semibold text-dark">{{ project.title }}</h4>
+              <span class="text-sm font-bold text-dark">{{ store.getProjectProgress(project.id) }}%</span>
             </div>
-            <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="progress-bar">
               <div 
-                class="bg-blue-600 h-2 rounded-full transition-all duration-300" 
+                class="progress-fill"
+                style="background: linear-gradient(90deg, #A8E6CF, #7FCD9C);"
                 :style="{ width: `${store.getProjectProgress(project.id)}%` }"
               ></div>
             </div>
           </div>
-          <div class="ml-4">
+          <div class="flex-shrink-0">
             <span 
-              class="px-2.5 py-0.5 rounded-full text-xs font-medium"
+              class="badge"
               :class="getStatusColor(project.status)"
             >
               {{ project.status }}
@@ -111,26 +143,34 @@
         </div>
         
         <div v-if="store.indieProjects.length === 0" class="text-center py-8">
-          <p class="text-gray-500">No indie projects to track yet.</p>
+          <div class="w-16 h-16 rounded-2xl bg-mint-light flex items-center justify-center mx-auto mb-3">
+            <Rocket class="h-8 w-8" style="color: #5BBF8E;" />
+          </div>
+          <p class="text-muted">No indie projects to track yet. Start building! 🚀</p>
         </div>
       </div>
     </div>
 
     <!-- Task Statistics -->
-    <div class="bg-white rounded-lg shadow p-5">
-      <h3 class="text-lg font-semibold text-gray-900 mb-4">Task Statistics</h3>
+    <div class="card p-6">
+      <div class="flex items-center gap-2 mb-6">
+        <div class="w-8 h-8 rounded-xl bg-peach-light flex items-center justify-center">
+          <CheckSquare class="h-4 w-4 text-peach" style="color: #E8A84C;" />
+        </div>
+        <h3 class="text-lg font-bold text-dark">Task Statistics</h3>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="text-center p-4 bg-blue-50 rounded-lg">
-          <div class="text-2xl font-bold text-blue-600">{{ store.tasks.length }}</div>
-          <div class="text-sm text-blue-800">Total Tasks</div>
+        <div class="text-center p-6 bg-lavender-light/50 rounded-2xl">
+          <div class="text-3xl font-bold text-lavender">{{ store.tasks.length }}</div>
+          <div class="text-sm font-medium text-purple-700 mt-1">Total Tasks</div>
         </div>
-        <div class="text-center p-4 bg-green-50 rounded-lg">
-          <div class="text-2xl font-bold text-green-600">{{ store.completedTasks.length }}</div>
-          <div class="text-sm text-green-800">Completed</div>
+        <div class="text-center p-6 bg-mint-light/50 rounded-2xl">
+          <div class="text-3xl font-bold text-mint" style="color: #5BBF8E;">{{ store.completedTasks.length }}</div>
+          <div class="text-sm font-medium text-emerald-700 mt-1">Completed</div>
         </div>
-        <div class="text-center p-4 bg-red-50 rounded-lg">
-          <div class="text-2xl font-bold text-red-600">{{ store.overdueTasks.length }}</div>
-          <div class="text-sm text-red-800">Overdue</div>
+        <div class="text-center p-6 bg-red-50 rounded-2xl">
+          <div class="text-3xl font-bold text-danger">{{ store.overdueTasks.length }}</div>
+          <div class="text-sm font-medium text-red-700 mt-1">Overdue</div>
         </div>
       </div>
     </div>
@@ -139,10 +179,10 @@
 
 <script setup>
 import { computed } from 'vue'
-import { Lightbulb, CheckSquare, DollarSign, Target, BarChart3, TrendingUp } from 'lucide-vue-next'
-import { useCodequestsStore } from '../stores/codequests'
+import { Lightbulb, CheckSquare, DollarSign, Target, BarChart3, TrendingUp, Rocket } from 'lucide-vue-next'
+import { useMakerforgeStore } from '../stores/makerforge'
 
-const store = useCodequestsStore()
+const store = useMakerforgeStore()
 
 const ideasThisMonth = computed(() => {
   const now = new Date()
@@ -172,13 +212,16 @@ const averageProgress = computed(() => {
 
 function getStatusColor(status) {
   switch (status) {
-    case 'brainstorming': return 'bg-blue-100 text-blue-800'
-    case 'validating': return 'bg-purple-100 text-purple-800'
-    case 'developing': return 'bg-orange-100 text-orange-800'
-    case 'launched': return 'bg-green-100 text-green-800'
-    case 'archived': return 'bg-gray-100 text-gray-800'
-    default: return 'bg-gray-100 text-gray-800'
+    case 'brainstorming': return 'bg-sky-light text-sky-dark'
+    case 'validating': return 'bg-lavender-light text-purple-700'
+    case 'developing': return 'bg-peach-light text-amber-700'
+    case 'launched': return 'bg-mint-light text-emerald-700'
+    case 'archived': return 'bg-cream-dark text-muted'
+    default: return 'bg-cream-dark text-muted'
   }
 }
 </script>
 
+<style scoped>
+.text-sky-dark { color: #3d8ba8; }
+</style>
