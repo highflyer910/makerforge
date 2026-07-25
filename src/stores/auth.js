@@ -68,6 +68,30 @@ export const useAuthStore = defineStore('auth', () => {
 
   const userEmail = computed(() => user.value?.email || '')
 
+  // Strip auth params (hash tokens or ?code) out of the URL after we've consumed
+  // them, so they aren't left in browser history and don't get reprocessed.
+  function cleanAuthParamsFromUrl() {
+    window.history.replaceState({}, document.title, window.location.pathname)
+  }
+
+  // Google OAuth comes back via the implicit flow with tokens in the URL hash
+  // (#access_token=...&refresh_token=...). The default PKCE client only looks for
+  // ?code= and ignores the hash, so we consume it explicitly here.
+  async function setSessionFromHash() {
+    const params = new URLSearchParams(window.location.hash.slice(1))
+    const access_token = params.get('access_token')
+    const refresh_token = params.get('refresh_token')
+    if (!access_token || !refresh_token) return null
+
+    const { data, error } = await supabase.auth.setSession({ access_token, refresh_token })
+    if (error) {
+      console.error('[Auth] setSession from OAuth hash failed:', error)
+      return null
+    }
+    cleanAuthParamsFromUrl()
+    return data.session
+  }
+
   let initPromise = null
 
   async function init() {
@@ -80,17 +104,14 @@ export const useAuthStore = defineStore('auth', () => {
       // 1. Try getSession() immediately — reads from localStorage/memory.
       let sess = (await supabase.auth.getSession()).data?.session
 
-      // 2. On an OAuth redirect the client may still be exchanging the code/token.
-      //    Poll getSession() briefly until the session materializes. Covers both
-      //    the implicit flow (#access_token) and the default PKCE flow (?code=).
-      const hash = window.location.hash
-      const search = window.location.search
-      const isOAuthRedirect =
-        hash.includes('access_token=') ||
-        hash.includes('refresh_token=') ||
-        search.includes('code=')
+      // 2a. Implicit-flow OAuth redirect: consume the tokens from the URL hash.
+      if (!sess && window.location.hash.includes('access_token=')) {
+        sess = await setSessionFromHash()
+      }
 
-      if (!sess && isOAuthRedirect) {
+      // 2b. PKCE-flow OAuth redirect (?code=): the client auto-detects and
+      //     exchanges it — poll getSession() briefly until the session lands.
+      if (!sess && window.location.search.includes('code=')) {
         for (let i = 0; i < 30 && !sess; i++) {
           await new Promise(r => setTimeout(r, 150))
           sess = (await supabase.auth.getSession()).data?.session
